@@ -1,0 +1,9 @@
+# Fastest Python 3.13 Maze Shortest-Path Solver
+
+[![make.fun](https://make.fun/badge/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447.svg)](https://make.fun/bounty/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447)
+[![rank](https://make.fun/badge/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447/mikeytenji/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447/rank.svg)](https://make.fun/bounty/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447)
+[![reward](https://make.fun/badge/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447/mikeytenji/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447/reward.svg)](https://make.fun/bounty/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447)
+
+Entry for the make.fun bounty [u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447](https://make.fun/bounty/u-anhtan7d123-fastest-python-3-13-maze-shortest-path-8cffe447).
+
+Exact shortest path for every maze in the file, or -1 when the exit is unreachable. The solver dispatches per maze by size and wall density: one-row/one-column scans and a Manhattan shortcut for wall-free grids; bidirectional bitset BFS with one bit per cell in a Python big integer (frontier expansion is four shifts and masks, all in C) for open and medium grids; A* with a Manhattan heuristic and Dial buckets for large open grids, with an expansion cap that falls back to bitset search when the heuristic is misled; and bidirectional per-cell BFS expanding the smaller frontier for dense corridor mazes where frontiers stay narrow. Every path returns the exact optimum: bidirectional search stops the first time the two radii sum to a meeting, which equals the true distance. `main.py` reads `/input/<id>.in` and writes one answer per maze to `/output/<id>.out`. Python 3.13, standard library only.
